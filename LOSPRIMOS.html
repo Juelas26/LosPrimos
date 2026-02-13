@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f1c16" />
+  <title>Fiestas a Domicilio | Alquifiestas, Decoraciones, Inflables y Snacks</title>
+  <meta name="description" content="Alquifiestas, decoraciones, castillos inflables, comida, palicrepas y poporopos. Cotiza tu evento y recibe información por WhatsApp." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300,400,600,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #4b3f72;
+      --bg2: #6a5aa3;
+      --surface: rgba(255,255,255,.06);
+      --surface2: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.14);
+      --text: #f0e9ff;
+      --muted: rgba(240, 233, 255, 0.7);
+      --muted2: rgba(255,255,255,.60);
+      --brand: #f48fb1;      /* rosa */
+      --brand2: #29b6f6;     /* azul */
+      --mint: #8bc34a;       /* verde */
+      --shadow: 0 28px 70px rgba(0,0,0,.55);
+      --shadow2: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 26px;
+      --container: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:"Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", sans-serif;
+      background:
+       linear-gradient(135deg, var(--bg), var(--bg2));
+}
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    button, input, textarea, select{ font:inherit; }
+    ::selection{ background: rgba(255,214,107,.28); }
+
+    /* Subtle grain */
+    .grain{
+      pointer-events:none;
+      position:fixed;
+      inset:-30%;
+      opacity:.12;
+      mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      transform:rotate(-8deg);
+    }
+
+    .container{
+      width:min(var(--container), calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(135deg, #4b3f72, #6a5aa3);
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    /* ===== Brand / Logo ===== */
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 210px;
+    }
+    /* Opción A: Logo como imagen */
+    .brand .logo-img{
+      height:38px;
+      width:auto;
+      display:block;
+      border-radius:12px; /* quítalo si tu logo ya es circular o no quieres bordes */
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 12px 26px rgba(0,0,0,.35);
+    }
+    /* Opción B: si NO tienes logo aún, este "mark" se mantiene como fallback */
+    .mark{
+      width:38px;height:38px;border-radius:12px;
+      background:
+        radial-gradient(12px 12px at 30% 35%, rgba(255,255,255,.65), transparent 60%),
+        conic-gradient(from 210deg, var(--brand), var(--mint), var(--brand2), var(--brand));
+      box-shadow: 0 12px 26px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.18);
+    }
+
+    .brand strong{
+      font-family:"Fraunces", serif;
+      font-weight:700;
+      letter-spacing:.2px;
+      line-height:1.05;
+      display:block;
+      font-size:16px;
+    }
+    .brand span{
+      display:block;
+      font-size:12px;
+      color:var(--muted2);
+      margin-top:2px;
+    }
+
+    nav ul{
+      list-style:none;
+      margin:0;padding:0;
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    nav a{
+      font-size:13px;
+      color:var(--muted);
+      padding:10px 10px;
+      border-radius:999px;
+      transition: transform .18s ease, background .18s ease, color .18s ease;
+    }
+    nav a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      min-width: 210px;
+      justify-content:flex-end;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      font-size:13px;
+      color:var(--text);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.22);
+    }
+    .pill:active{ transform: translateY(0px) scale(.99); }
+
+    .pill .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.0) 55%),
+                  linear-gradient(180deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 0 6px rgba(255,214,107,.12);
+    }
+
+    .btn-primary{
+      border:none;
+      cursor:pointer;
+      padding:11px 14px;
+      border-radius:999px;
+      color:#132018;
+      font-weight:700;
+      letter-spacing:.2px;
+      background:
+        radial-gradient(18px 18px at 18% 25%, rgba(255,255,255,.65), transparent 55%),
+        linear-gradient(90deg, var(--brand), #ffe7a8);
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      transition: transform .18s ease, filter .18s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      white-space:nowrap;
+    }
+    .btn-primary:hover{ transform: translateY(-1px); filter:saturate(1.05) contrast(1.05); }
+    .btn-primary:active{ transform: translateY(0px) scale(.99); }
+
+    .menu-btn{
+      display:none;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+    }
+
+    .hero{ padding: 44px 0 22px; position:relative; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero-left{ padding: 28px 0; }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+    .kicker i{
+      width:18px;height:18px;border-radius:6px;
+      background: linear-gradient(180deg, rgba(127,242,198,.95), rgba(127,242,198,.35));
+      box-shadow: 0 0 0 6px rgba(127,242,198,.12);
+      display:inline-block;
+    }
+    h1{
+      font-family:"Fraunces", serif;
+      margin: 16px 0 10px;
+      font-size: clamp(36px, 4.6vw, 62px);
+      line-height: 1.02;
+      letter-spacing: -0.7px;
+    }
+    .lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height:1.65;
+      max-width: 62ch;
+    }
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top: 18px;
+    }
+    .btn-ghost{
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      cursor:pointer;
+      padding:11px 14px;
+      border-radius:999px;
+      font-weight:650;
+      letter-spacing:.15px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      white-space:nowrap;
+    }
+    .btn-ghost:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.24);
+    }
+    .btn-ghost:active{ transform: translateY(0px) scale(.99); }
+
+    .hero-meta{
+      display:flex;
+      gap:14px;
+      margin-top: 18px;
+      flex-wrap:wrap;
+      color: var(--muted2);
+      font-size: 12.5px;
+    }
+    .meta-chip{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(0,0,0,.12);
+    }
+
+    .poster{
+      border-radius: var(--radius2);
+      background:
+        radial-gradient(800px 280px at 20% 20%, rgba(255,214,107,.20), transparent 55%),
+        radial-gradient(540px 340px at 90% 35%, rgba(127,242,198,.18), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      min-height: 420px;
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .poster::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(14px 14px at 18% 20%, rgba(255,255,255,.26), transparent 70%),
+        radial-gradient(12px 12px at 70% 28%, rgba(255,255,255,.20), transparent 70%),
+        radial-gradient(18px 18px at 82% 68%, rgba(255,255,255,.18), transparent 70%),
+        radial-gradient(10px 10px at 36% 78%, rgba(255,255,255,.18), transparent 70%);
+      opacity:.9;
+      pointer-events:none;
+      mix-blend-mode: overlay;
+    }
+    .poster-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      position:relative;
+      z-index:2;
+    }
+    .poster h2{
+      margin:0;
+      font-family:"Fraunces", serif;
+      font-weight:650;
+      letter-spacing:-.3px;
+      font-size: 18px;
+      line-height:1.15;
+    }
+    .poster p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size: 13px;
+      line-height:1.5;
+      max-width: 48ch;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.14);
+      color: var(--muted);
+      font-size: 12.5px;
+      white-space:nowrap;
+    }
+    .badge .spark{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(180deg, var(--brand2), var(--brand));
+      box-shadow: 0 0 0 6px rgba(255,122,107,.10);
+    }
+
+    .poster-art{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      align-items:end;
+      margin-top: 16px;
+      min-height: 250px;
+    }
+    .shape{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+      min-height: 140px;
+    }
+    .shape.big{ grid-column: 1 / -1; min-height: 160px; border-radius: 22px; }
+    .shape::after{
+      content:"";
+      position:absolute; inset:-60px;
+      background:
+        conic-gradient(from 90deg,
+          rgba(255,214,107,.0),
+          rgba(255,214,107,.22),
+          rgba(127,242,198,.18),
+          rgba(255,122,107,.18),
+          rgba(255,214,107,.0));
+      filter: blur(10px);
+      opacity:.85;
+      transform: rotate(10deg);
+    }
+    .shape .label{
+      position:absolute;
+      left:14px; bottom:12px;
+      display:flex;
+      gap:10px; align-items:center;
+      z-index:2;
+      color: rgba(255,255,255,.90);
+      font-size: 13px;
+      font-weight:650;
+      letter-spacing:.2px;
+    }
+    .mini-icon{
+      width:30px;height:30px;border-radius:12px;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center;
+      backdrop-filter: blur(10px);
+    }
+
+    section{ padding: 44px 0; }
+    .section-head{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:16px;
+      align-items:end;
+      margin-bottom: 18px;
+    }
+    .section-head h3{
+      margin:0;
+      font-family:"Fraunces", serif;
+      font-size: clamp(22px, 2.4vw, 30px);
+      letter-spacing:-.25px;
+      line-height:1.12;
+    }
+    .section-head p{
+      margin:8px 0 0;
+      color: var(--muted);
+      max-width: 70ch;
+      line-height:1.6;
+      font-size: 14.5px;
+    }
+    .section-tools{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+    .toggle{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      cursor:pointer;
+      transition: background .18s ease, transform .18s ease, border-color .18s ease, color .18s ease;
+      font-size:13px;
+      user-select:none;
+    }
+    .toggle:hover{
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.22);
+      transform: translateY(-1px);
+      color: var(--text);
+    }
+    .toggle[aria-pressed="true"]{
+      color:#132018;
+      background: linear-gradient(90deg, rgba(255,214,107,.95), rgba(255,231,168,.95));
+      border-color: transparent;
+    }
+
+    .services{ display:grid; grid-template-columns: 1fr; gap:14px; }
+    .service{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(800px 240px at 12% 35%, rgba(255,214,107,.10), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 16px 44px rgba(0,0,0,.28);
+      overflow:hidden;
+      position:relative;
+    }
+    .service-inner{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:18px;
+      padding: 18px;
+      align-items:center;
+    }
+    .service:nth-child(even) .service-inner{ grid-template-columns: .95fr 1.05fr; }
+    .service:nth-child(even) .service-copy{ order:2; }
+    .service:nth-child(even) .service-visual{ order:1; }
+
+    .service h4{ margin:0; font-size: 18px; letter-spacing:.1px; font-weight:800; }
+    .service .desc{ margin:8px 0 12px; color: var(--muted); line-height:1.65; font-size: 14.5px; }
+    .bullets{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+    .bullets li{
+      font-size:12.5px;
+      color: rgba(255,255,255,.78);
+      padding:9px 10px;
+      border-radius:999px;
+      background: rgba(0,0,0,.16);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .service-visual{
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      min-height: 170px;
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+    .service-visual svg{ width:100%; height:100%; display:block; }
+    .service-tag{
+      position:absolute;
+      top:12px; left:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color: rgba(255,255,255,.84);
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .contact{ padding-bottom: 70px; }
+    .contact-wrap{
+      border-radius: 28px;
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(1000px 350px at 14% 25%, rgba(127,242,198,.16), transparent 60%),
+        radial-gradient(900px 380px at 84% 35%, rgba(255,214,107,.18), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:0; }
+    .contact-copy{ padding: 22px 20px 20px; }
+    .contact-copy h3{
+      margin:0;
+      font-family:"Fraunces", serif;
+      font-size: clamp(24px, 2.6vw, 34px);
+      letter-spacing:-.35px;
+      line-height:1.1;
+    }
+    .contact-copy p{
+      margin:10px 0 0;
+      color: var(--muted);
+      line-height:1.65;
+      max-width: 62ch;
+      font-size: 14.5px;
+    }
+
+    form{
+      padding: 22px 20px 20px;
+      border-left:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.10);
+    }
+    .field{ display:grid; gap:8px; margin-bottom: 12px; }
+    label{ font-size: 12.5px; color: rgba(255,255,255,.78); letter-spacing:.15px; }
+    input, textarea, select{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      outline:none;
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      transition: border-color .18s ease, background .18s ease;
+    }
+    input::placeholder, textarea::placeholder{ color: rgba(255,255,255,.48); }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(255,214,107,.55);
+      background: rgba(255,255,255,.08);
+    }
+    textarea{ min-height: 96px; resize: vertical; }
+    .form-row{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    .form-actions{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top: 12px; }
+    .fineprint{ margin: 10px 0 0; color: rgba(255,255,255,.58); font-size: 12px; line-height:1.5; }
+
+    .toast{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: min(420px, calc(100% - 36px));
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      display:none;
+      gap:12px;
+      align-items:flex-start;
+      z-index: 80;
+    }
+    .toast.show{ display:flex; }
+    .toast .t-ic{
+      width:36px;height:36px;border-radius:14px;
+      display:grid;place-items:center;
+      background: rgba(255,214,107,.16);
+      border:1px solid rgba(255,214,107,.30);
+      flex:0 0 auto;
+    }
+    .toast strong{ display:block; font-size: 13.5px; }
+    .toast span{ display:block; color: var(--muted); font-size: 12.5px; margin-top:3px; line-height:1.45; }
+    .toast button{
+      margin-left:auto;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding:8px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+    }
+
+    footer{
+      padding: 26px 0 34px;
+      border-top:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(0,0,0,.00), rgba(0,0,0,.12));
+    }
+    .foot{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      color: var(--muted2);
+      font-size: 12.5px;
+      line-height:1.55;
+    }
+    .foot b{
+      color: rgba(255,255,255,.82);
+      font-family:"Fraunces", serif;
+      font-weight:650;
+      letter-spacing:.1px;
+    }
+
+    .reveal{ opacity:0; transform: translateY(14px); }
+    .reveal.in{ animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes rise{ to{ opacity:1; transform: translateY(0px); } }
+
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .poster{ min-height: 380px; }
+      .section-head{ grid-template-columns: 1fr; }
+      .section-tools{ justify-content:flex-start; }
+      .service-inner{ grid-template-columns: 1fr; }
+      .service:nth-child(even) .service-copy{ order:1; }
+      .service:nth-child(even) .service-visual{ order:2; }
+      .contact-grid{ grid-template-columns: 1fr; }
+      form{ border-left:none; border-top:1px solid rgba(255,255,255,.12); }
+      .nav-cta{ min-width:auto; }
+      .brand{ min-width:auto; }
+    }
+    @media (max-width: 820px){
+      nav ul{ display:none; }
+      .menu-btn{ display:inline-flex; }
+      header.open nav ul{
+        display:flex;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:6px;
+        padding: 12px 0 10px;
+      }
+      header.open .nav{ align-items:flex-start; flex-wrap:wrap; }
+      header.open nav{ width:100%; }
+      nav a{
+        width:100%;
+        padding:12px 12px;
+        border-radius: 14px;
+        background: rgba(255,255,255,.03);
+        border:1px solid rgba(255,255,255,.10);
+      }
+      nav a:hover{ background: rgba(255,255,255,.07); }
+      .form-row{ grid-template-columns: 1fr; }
+      .poster-art{ grid-template-columns: 1fr; }
+      .shape.big{ grid-column:auto; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .reveal{ opacity:1; transform:none; }
+      .reveal.in{ animation:none; }
+      *{ scroll-behavior:auto !important; transition:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header id="siteHeader">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <!--
+            LOGO: Coloca tu archivo en la misma carpeta que este HTML y nómbralo "logo.png".
+            Si tu logo tiene otro nombre o está en una carpeta, cambia el src.
+            Ej: src="img/mi-logo.png"
+          -->
+          <img class="logo-img" src="logo.png" alt="Logo de FiestaListo" style="height:80px; width:auto;"
+               onerror="this.style.display='none'; this.insertAdjacentHTML('afterend','<span class=&quot;mark&quot; aria-hidden=&quot;true&quot;></span>');" />
+
+          <span>
+            <strong>Eventos y Diversiones Los Primos</strong>
+            <span>Alquileres, decoración y snacks para eventos</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal">
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#alquifiestas">Alquifiestas</a></li>
+            <li><a href="#decoraciones">Decoraciones</a></li>
+            <li><a href="#castillos">Castillos inflables</a></li>
+            <li><a href="#comida">Comida</a></li>
+            <li><a href="#contacto">Información</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">Menú</button>
+          <a class="pill" href="#contacto">
+            <span class="dot" aria-hidden="true"></span>
+            Cotizar ahora
+          </a>
+          <button class="btn-primary" id="scrollToForm">
+            <span aria-hidden="true">✦</span>
+            Quiero info
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="kicker reveal" style="animation-delay:.02s">
+              <i aria-hidden="true"></i>
+              Servicio para cumpleaños, eventos escolares y reuniones familiares
+            </div>
+
+            <h1 class="reveal" style="animation-delay:.08s">
+              Tu evento se siente <span style="color:var(--brand)">inolvidable</span> desde el primer vistazo.
+            </h1>
+
+            <p class="lead reveal" style="animation-delay:.14s">
+              Alquifiestas, decoraciones, castillos inflables y comida (incluye <b>palicrepas</b> y <b>poporopos</b>).
+              Déjanos tu nombre y número y te enviamos opciones y precios según tu evento.
+            </p>
+
+            <div class="hero-actions reveal" style="animation-delay:.20s">
+              <button class="btn-primary" id="ctaServicios">
+                Ver servicios
+                <span aria-hidden="true">→</span>
+              </button>
+              <a class="btn-ghost" href="#contacto">
+                Solicitar información
+                <span aria-hidden="true">↘</span>
+              </a>
+            </div>
+
+            <div class="hero-meta reveal" style="animation-delay:.26s" aria-label="Beneficios">
+              <span class="meta-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 7L10 17l-5-5" stroke="rgba(255,255,255,.88)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Montaje & coordinación
+              </span>
+              <span class="meta-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Temas personalizados
+              </span>
+              <span class="meta-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 21h10M8 21V7a4 4 0 0 1 8 0v14" stroke="rgba(255,255,255,.78)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M6 12h12" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Para niños y adultos
+              </span>
+            </div>
+          </div>
+
+          <aside class="poster reveal" style="animation-delay:.12s" aria-label="Vista previa de servicios">
+            <div class="poster-top">
+              <div>
+                <h2>Paquetes combinables</h2>
+                <p>Elige una sección o arma tu combo: decoración + inflable + snacks. Nosotros te ayudamos a calcular según invitados.</p>
+              </div>
+              <span class="badge"><span class="spark" aria-hidden="true"></span> Respuesta rápida</span>
+            </div>
+
+            <div class="poster-art" aria-hidden="true">
+              <div class="shape big">
+                <div class="label">
+                  <span class="mini-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M4 20c6-2 10-6 12-12" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M16 8l4-2-2 4" stroke="rgba(255,214,107,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M6 12l2 2" stroke="rgba(127,242,198,.85)" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M9 9l1.5 1.5" stroke="rgba(255,122,107,.85)" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span>Alquifiestas + Decoración</span>
+                </div>
+              </div>
+
+              <div class="shape">
+                <div class="label">
+                  <span class="mini-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 7c2-2 8-2 10 0v10c-2 2-8 2-10 0V7Z" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
+                      <path d="M9 11h6" stroke="rgba(255,214,107,.85)" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span>Inflables</span>
+                </div>
+              </div>
+
+              <div class="shape">
+                <div class="label">
+                  <span class="mini-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 10h10l-1 10H8L7 10Z" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linejoin="round"/>
+                      <path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="rgba(127,242,198,.85)" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M10 14h4" stroke="rgba(255,214,107,.85)" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span>Comida</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3 class="reveal" style="animation-delay:.02s">Secciones de servicios</h3>
+            <p class="reveal" style="animation-delay:.08s">
+              Explora cada área. Puedes pedir una sola o armar tu combo. En el formulario indicas qué te interesa y para cuántas personas.
+            </p>
+          </div>
+          <div class="section-tools reveal" style="animation-delay:.12s" role="group" aria-label="Filtros de visualización">
+            <button class="toggle" id="expandAll" aria-pressed="false">Expandir detalles</button>
+            <button class="toggle" id="collapseAll" aria-pressed="true">Resumir</button>
+          </div>
+        </div>
+
+        <div class="services" id="servicesList">
+          <article class="service reveal" id="alquifiestas" data-expanded="false" style="animation-delay:.04s">
+            <div class="service-inner">
+              <div class="service-copy">
+                <h4>Alquifiestas</h4>
+                <p class="desc">Mobiliario y equipo para que tu evento se vea ordenado y cómodo: mesas, sillas, mantelería y más, según disponibilidad.</p>
+                <ul class="bullets" aria-label="Incluye">
+                  <li>Mesas & sillas</li><li>Manteles</li><li>Área de regalos</li><li>Montaje</li>
+                </ul>
+              </div>
+              <div class="service-visual" aria-hidden="true">
+                <span class="service-tag">Equipo para eventos</span>
+                <svg viewBox="0 0 640 360" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="rgba(255,214,107,.28)"/>
+                      <stop offset="0.55" stop-color="rgba(127,242,198,.18)"/>
+                      <stop offset="1" stop-color="rgba(255,122,107,.18)"/>
+                    </linearGradient>
+                    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+                  </defs>
+                  <rect width="640" height="360" fill="rgba(0,0,0,.18)"/>
+                  <circle cx="170" cy="160" r="120" fill="url(#g1)" filter="url(#blur)" opacity=".95"/>
+                  <circle cx="460" cy="210" r="140" fill="url(#g1)" filter="url(#blur)" opacity=".65"/>
+                  <g opacity=".95">
+                    <rect x="110" y="210" width="170" height="18" rx="9" fill="rgba(255,255,255,.78)"/>
+                    <rect x="120" y="228" width="18" height="75" rx="9" fill="rgba(255,255,255,.55)"/>
+                    <rect x="252" y="228" width="18" height="75" rx="9" fill="rgba(255,255,255,.55)"/>
+                    <rect x="315" y="210" width="210" height="18" rx="9" fill="rgba(255,255,255,.62)"/>
+                    <rect x="330" y="228" width="18" height="86" rx="9" fill="rgba(255,255,255,.48)"/>
+                    <rect x="492" y="228" width="18" height="86" rx="9" fill="rgba(255,255,255,.48)"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="service reveal" id="decoraciones" data-expanded="false" style="animation-delay:.08s">
+            <div class="service-inner">
+              <div class="service-copy">
+                <h4>Decoraciones</h4>
+                <p class="desc">Diseños con intención: paleta de color, fondo principal, globos y detalles para fotos. Adaptamos el estilo al tema del evento.</p>
+                <ul class="bullets" aria-label="Incluye">
+                  <li>Arco de globos</li><li>Back principal</li><li>Centro de mesa</li><li>Zona de fotos</li>
+                </ul>
+              </div>
+              <div class="service-visual" aria-hidden="true">
+                <span class="service-tag">Diseño del ambiente</span>
+                <svg viewBox="0 0 640 360" preserveAspectRatio="none">
+                  <defs>
+                    <radialGradient id="b1" cx="30%" cy="30%" r="70%">
+                      <stop offset="0" stop-color="rgba(255,214,107,.35)"/>
+                      <stop offset="1" stop-color="rgba(255,214,107,0)"/>
+                    </radialGradient>
+                    <radialGradient id="b2" cx="70%" cy="40%" r="70%">
+                      <stop offset="0" stop-color="rgba(127,242,198,.28)"/>
+                      <stop offset="1" stop-color="rgba(127,242,198,0)"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="rgba(0,0,0,.18)"/>
+                  <rect width="640" height="360" fill="url(#b1)"/>
+                  <rect width="640" height="360" fill="url(#b2)"/>
+                  <g opacity=".95">
+                    <rect x="150" y="88" width="340" height="170" rx="22" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.22)"/>
+                    <circle cx="190" cy="140" r="22" fill="rgba(255,214,107,.88)"/>
+                    <circle cx="220" cy="122" r="18" fill="rgba(255,122,107,.85)"/>
+                    <circle cx="216" cy="158" r="20" fill="rgba(127,242,198,.78)"/>
+                    <circle cx="250" cy="138" r="19" fill="rgba(255,255,255,.45)"/>
+                    <path d="M190 162c6 14 8 26 8 44" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
+                    <path d="M220 140c6 14 8 26 8 44" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
+                    <path d="M248 156c6 14 8 26 8 44" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="service reveal" id="castillos" data-expanded="false" style="animation-delay:.12s">
+            <div class="service-inner">
+              <div class="service-copy">
+                <h4>Castillos inflables</h4>
+                <p class="desc">Diversión segura con opciones por edad. Te recomendamos el tamaño ideal según el espacio y la cantidad de niños.</p>
+                <ul class="bullets" aria-label="Incluye">
+                  <li>Instalación</li><li>Revisión de área</li><li>Tiempo por paquete</li><li>Opciones por tamaño</li>
+                </ul>
+              </div>
+              <div class="service-visual" aria-hidden="true">
+                <span class="service-tag">Diversión en grande</span>
+                <svg viewBox="0 0 640 360" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="i1" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0" stop-color="rgba(127,242,198,.22)"/>
+                      <stop offset="1" stop-color="rgba(255,214,107,.22)"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="rgba(0,0,0,.18)"/>
+                  <rect x="110" y="90" width="420" height="210" rx="30" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.20)"/>
+                  <rect x="140" y="120" width="140" height="150" rx="22" fill="url(#i1)" opacity=".95"/>
+                  <rect x="300" y="120" width="200" height="150" rx="22" fill="rgba(255,122,107,.18)" opacity=".95"/>
+                  <path d="M140 270c60-40 90-40 140 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="510" cy="110" r="26" fill="rgba(255,214,107,.30)"/>
+                  <circle cx="530" cy="132" r="18" fill="rgba(127,242,198,.28)"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="service reveal" id="comida" data-expanded="false" style="animation-delay:.16s">
+            <div class="service-inner">
+              <div class="service-copy">
+                <h4>Comida</h4>
+                <p class="desc">Opciones prácticas para servir sin complicaciones. Puedes combinar con snacks dulces/salados según el horario del evento.</p>
+                <ul class="bullets" aria-label="Incluye">
+                  <li>Porciones por persona</li><li>Presentación</li><li>Opciones saladas</li><li>Opciones dulces</li>
+                </ul>
+              </div>
+              <div class="service-visual" aria-hidden="true">
+                <span class="service-tag">Para compartir</span>
+                <svg viewBox="0 0 640 360" preserveAspectRatio="none">
+                  <defs>
+                    <radialGradient id="p1" cx="40%" cy="40%" r="65%">
+                      <stop offset="0" stop-color="rgba(255,214,107,.28)"/>
+                      <stop offset="1" stop-color="rgba(255,214,107,0)"/>
+                    </radialGradient>
+                    <radialGradient id="p2" cx="70%" cy="55%" r="70%">
+                      <stop offset="0" stop-color="rgba(255,122,107,.22)"/>
+                      <stop offset="1" stop-color="rgba(255,122,107,0)"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="640" height="360" fill="rgba(0,0,0,.18)"/>
+                  <rect width="640" height="360" fill="url(#p1)"/>
+                  <rect width="640" height="360" fill="url(#p2)"/>
+                  <g opacity=".95">
+                    <ellipse cx="320" cy="220" rx="180" ry="68" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.22)"/>
+                    <path d="M210 210c50-55 170-55 220 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="260" cy="220" r="12" fill="rgba(127,242,198,.75)"/>
+                    <circle cx="320" cy="236" r="12" fill="rgba(255,214,107,.82)"/>
+                    <circle cx="380" cy="220" r="12" fill="rgba(255,122,107,.75)"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="service reveal" id="palicrepas" data-expanded="false" style="animation-delay:.20s">
+            <div class="service-inner">
+              <div class="service-copy">
+                <h4>Palicrepas</h4>
+                <p class="desc">Un favorito para chicos y grandes. Te orientamos en cantidad sugerida y sabores según la duración del evento.</p>
+                <ul class="bullets" aria-label="Incluye">
+                  <li>Sabores sugeridos</li><li>Porción por invitado</li><li>Presentación limpia</li><li>Opciones dulces</li>
+                </ul>
+              </div>
+              <div class="service-visual" aria-hidden="true">
+                <span class="service-tag">Dulce y práctico</span>
+                <svg viewBox="0 0 640 360" preserveAspectRatio="none">
+                  <rect width="640" height="360" fill="rgba(0,0,0,.18)"/>
+                  <g opacity=".95">
+                    <path d="M210 110c60 10 120 10 220 0l-38 160c-40 12-104 12-144 0l-38-160Z"
+                          fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.22)" stroke-linejoin="round"/>
+                    <path d="M260 140c30 22 90 22 120 0" fill="none" stroke="rgba(255,214,107,.78)" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M250 190c36 18 104 18 140 0" fill="none" stroke="rgba(127,242,198,.65)" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M320 270v60" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="470" cy="135" r="26" fill="rgba(255,214,107,.22)"/>
+                    <circle cx="500" cy="165" r="18" fill="rgba(255,122,107,.18)"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="service reveal" id="poporopos" data-expanded="false" style="animation-delay:.24s">
+            <div class="service-inner">
+              <div class="service-copy">
+                <h4>Poporopos</h4>
+                <p class="desc">El snack que nunca falla. Ideal para cine en casa, cumpleaños y actividades escolares. Te sugerimos cantidades por invitado.</p>
+                <ul class="bullets" aria-label="Incluye">
+                  <li>Porciones</li><li>Salados o dulces</li><li>Presentación</li><li>Combo con bebidas</li>
+                </ul>
+              </div>
+              <div class="service-visual" aria-hidden="true">
+                <span class="service-tag">Snack clásico</span>
+                <svg viewBox="0 0 640 360" preserveAspectRatio="none">
+                  <rect width="640" height="360" fill="rgba(0,0,0,.18)"/>
+                  <g opacity=".95">
+                    <path d="M250 320l-40-190h220l-40 190c-40 12-100 12-140 0Z"
+                          fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.22)" stroke-linejoin="round"/>
+                    <path d="M240 140h160" stroke="rgba(255,214,107,.70)" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M236 180h168" stroke="rgba(255,122,107,.55)" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M232 220h176" stroke="rgba(127,242,198,.45)" stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="290" cy="95" r="18" fill="rgba(255,214,107,.55)"/>
+                    <circle cx="320" cy="82" r="22" fill="rgba(255,255,255,.40)"/>
+                    <circle cx="360" cy="98" r="18" fill="rgba(255,214,107,.50)"/>
+                    <circle cx="395" cy="80" r="16" fill="rgba(255,255,255,.35)"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container">
+        <div class="contact-wrap reveal" style="animation-delay:.06s">
+          <div class="contact-grid">
+            <div class="contact-copy">
+              <h3>Déjanos tus datos y te enviamos más información</h3>
+              <p>
+                Completa tu <b>nombre</b> y <b>número de teléfono</b>. Si quieres, añade fecha del evento y qué sección te interesa.
+                (Este demo no envía a un servidor; abre WhatsApp o guarda tu mensaje).
+              </p>
+            </div>
+
+            <form id="infoForm" novalidate>
+              <div class="field">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" placeholder="Tu nombre completo" autocomplete="name" required />
+              </div>
+
+              <div class="field">
+                <label for="telefono">Número de teléfono</label>
+                <input id="telefono" name="telefono" type="tel" placeholder="Ej. 5555 5555" autocomplete="tel" inputmode="tel" required />
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="fecha">Fecha (opcional)</label>
+                  <input id="fecha" name="fecha" type="date" />
+                </div>
+                <div class="field">
+                  <label for="interes">Sección de interés (opcional)</label>
+                  <select id="interes" name="interes">
+                    <option value="">Seleccionar…</option>
+                    <option>Alquifiestas</option>
+                    <option>Decoraciones</option>
+                    <option>Castillos inflables</option>
+                    <option>Comida</option>
+                    <option>Palicrepas</option>
+                    <option>Poporopos</option>
+                    <option>Combo (varias)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="mensaje">Mensaje (opcional)</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos: cantidad de invitados, dirección/zona, horario…"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn-primary" type="submit">
+                  Enviar por WhatsApp <span aria-hidden="true">↗</span>
+                </button>
+                <button class="btn-ghost" type="button" id="copyMsg">
+                  Copiar mensaje <span aria-hidden="true">⎘</span>
+                </button>
+              </div>
+
+              <p class="fineprint">
+                Importante: cambia el número de WhatsApp en el código (JS) para que llegue a tu negocio.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>
+          <b>Eventos y Diversiones Los Primos</b><br/>
+          Alquifiestas · Decoraciones · Castillos inflables · Comida · Palicrepas · Poporopos
+        </div>
+        <div>
+          <span>© <span id="year"></span> — Sitio demo en HTML/CSS/JS.</span><br/>
+          <span>Hecho para ser rápido, responsive y fácil de editar.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="t-ic" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M20 7L10 17l-5-5" stroke="rgba(255,214,107,.95)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <strong id="toastTitle">Listo</strong>
+      <span id="toastDesc">Acción completada.</span>
+    </div>
+    <button type="button" id="toastClose" aria-label="Cerrar">Cerrar</button>
+  </div>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const menuBtn = document.getElementById('menuBtn');
+    const scrollToForm = document.getElementById('scrollToForm');
+    const ctaServicios = document.getElementById('ctaServicios');
+
+    // Mobile menu
+    menuBtn?.addEventListener('click', () => {
+      const open = header.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? 'Cerrar' : 'Menú';
+    });
+
+    function goTo(id){
+      const el = document.querySelector(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+      header.classList.remove('open');
+      menuBtn?.setAttribute('aria-expanded','false');
+      if(menuBtn) menuBtn.textContent = 'Menú';
+    }
+    scrollToForm?.addEventListener('click', () => goTo('#contacto'));
+    ctaServicios?.addEventListener('click', () => goTo('#servicios'));
+
+    // Reveal on scroll
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el, idx) => {
+      if(!el.style.animationDelay) el.style.animationDelay = (0.02 + idx * 0.03) + 's';
+      io.observe(el);
+    });
+
+    // Expand/collapse bullets
+    const services = Array.from(document.querySelectorAll('.service'));
+    const expandAllBtn = document.getElementById('expandAll');
+    const collapseAllBtn = document.getElementById('collapseAll');
+
+    function setExpanded(expanded){
+      services.forEach(s => {
+        s.dataset.expanded = expanded ? 'true' : 'false';
+        const bullets = s.querySelector('.bullets');
+        const desc = s.querySelector('.desc');
+        if(bullets) bullets.style.display = expanded ? 'flex' : 'none';
+        if(desc) desc.style.display = 'block';
+      });
+      expandAllBtn?.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+      collapseAllBtn?.setAttribute('aria-pressed', expanded ? 'false' : 'true');
+    }
+    setExpanded(false);
+    expandAllBtn?.addEventListener('click', () => setExpanded(true));
+    collapseAllBtn?.addEventListener('click', () => setExpanded(false));
+
+    // Toast
+    const toast = document.getElementById('toast');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastDesc = document.getElementById('toastDesc');
+    const toastClose = document.getElementById('toastClose');
+    let toastTimer = null;
+
+    function showToast(title, desc){
+      toastTitle.textContent = title;
+      toastDesc.textContent = desc;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+    }
+    toastClose?.addEventListener('click', () => toast.classList.remove('show'));
+
+    // Build WhatsApp message
+    function buildMessage(){
+      const nombre = (document.getElementById('nombre').value || '').trim();
+      const telefono = (document.getElementById('telefono').value || '').trim();
+      const fecha = (document.getElementById('fecha').value || '').trim();
+      const interes = (document.getElementById('interes').value || '').trim();
+      const mensaje = (document.getElementById('mensaje').value || '').trim();
+
+      const lines = [];
+      lines.push('Hola, quiero más información para un evento.');
+      if(nombre) lines.push(`Nombre: ${nombre}`);
+      if(telefono) lines.push(`Teléfono: ${telefono}`);
+      if(fecha) lines.push(`Fecha: ${fecha}`);
+      if(interes) lines.push(`Me interesa: ${interes}`);
+      if(mensaje) lines.push(`Detalles: ${mensaje}`);
+      lines.push('Gracias.');
+      return lines.join('\n');
+    }
+
+    // Copy message
+    document.getElementById('copyMsg')?.addEventListener('click', async () => {
+      const msg = buildMessage();
+      try{
+        await navigator.clipboard.writeText(msg);
+        showToast('Mensaje copiado', 'Pégalo en WhatsApp o donde prefieras.');
+      }catch(e){
+        showToast('No se pudo copiar', 'Tu navegador bloqueó el portapapeles. Intenta manualmente.');
+      }
+    });
+
+    // WhatsApp submit
+    document.getElementById('infoForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nombre = (document.getElementById('nombre').value || '').trim();
+      const telefono = (document.getElementById('telefono').value || '').trim();
+
+      if(!nombre || !telefono){
+        showToast('Faltan datos', 'Por favor escribe tu nombre y tu número de teléfono.');
+        if(!nombre) document.getElementById('nombre').focus();
+        else document.getElementById('telefono').focus();
+        return;
+      }
+
+      // CAMBIA ESTE NÚMERO por el de tu negocio (con código de país, sin +, sin espacios)
+      // Ej: Guatemala = 502XXXXXXXX
+      const WHATSAPP_NUMBER = '50200000000';
+
+      const msg = encodeURIComponent(buildMessage());
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('Abriendo WhatsApp', 'Si no abre, usa "Copiar mensaje".');
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Close menu when clicking nav links
+    document.querySelectorAll('nav a').forEach(a => {
+      a.addEventListener('click', () => {
+        header.classList.remove('open');
+        menuBtn?.setAttribute('aria-expanded','false');
+        if(menuBtn) menuBtn.textContent = 'Menú';
+      });
+    });
+  </script>
+
+  <!--
+    INSTRUCCIONES RÁPIDAS PARA TU LOGO:
+    1) Guarda tu logo como: logo.png
+    2) Ponlo en la MISMA carpeta donde está este archivo HTML.
+    3) Si no se ve, revisa que el nombre sea exacto (mayúsculas/minúsculas) y que realmente sea PNG.
+    4) Si tu logo es JPG, cambia: src="logo.png" por src="logo.jpg"
+  -->
+</body>
+</html>
+
